@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tejas Raheja — Creative Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --card: #161616;
+    --teal: #00c896;
+    --teal-dim: #00c89622;
+    --yellow: #f5c518;
+    --red: #ff3b3b;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: #2a2a2a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--teal);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--teal);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--teal);
+  }
+
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 20vw, 280px);
+    color: #ffffff04;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: 10px;
+    animation: float 8s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-20px); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal);
+    border-radius: 2px;
+    padding: 6px 14px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .dot { width: 6px; height: 6px; background: var(--teal); border-radius: 50%; animation: pulse 2s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 130px);
+    line-height: 0.92;
+    letter-spacing: 2px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .outline {
+    -webkit-text-stroke: 2px var(--text);
+    color: transparent;
+  }
+
+  .hero h1 .accent { color: var(--teal); }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--muted);
+    max-width: 560px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #000;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    background: #00f0b5;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    text-decoration: none;
+    background: transparent;
+    cursor: none;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 48px;
+    display: flex;
+    gap: 0;
+    overflow: hidden;
+  }
+
+  .stat {
+    flex: 1;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 96px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .section-tag span:first-child {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--teal);
+    text-transform: uppercase;
+  }
+
+  .section-tag::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--border);
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: 2px;
+    margin-bottom: 48px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .about-text p strong { color: var(--text); }
+
+  .about-text .highlight {
+    color: var(--teal);
+    font-style: italic;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .skill-chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+
+  .skill-chip::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--teal);
+  }
+
+  .skill-chip:hover {
+    border-color: var(--teal);
+    color: var(--text);
+    background: var(--teal-dim);
+  }
+
+  /* WORK SAMPLES */
+  .works-grid { display: grid; gap: 24px; }
+
+  .work-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .work-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--teal);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .work-card:hover { border-color: #333; }
+  .work-card:hover::before { transform: scaleX(1); }
+
+  .work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .work-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .work-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--teal);
+    background: var(--teal-dim);
+    border: 1px solid var(--teal);
+    padding: 4px 10px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .work-body {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--muted);
+    border-left: 2px solid var(--border);
+    padding-left: 20px;
+    margin: 20px 0;
+    font-style: italic;
+    max-height: 120px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .work-body::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(transparent, var(--card));
+  }
+
+  .work-footer {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .work-meta {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  .expand-btn {
+    font-size: 11px;
+    color: var(--teal);
+    background: none;
+    border: none;
+    cursor: none;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    padding: 0;
+    text-decoration: underline;
+    transition: opacity 0.2s;
+  }
+
+  .expand-btn:hover { opacity: 0.7; }
+
+  /* FULL STORY MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--card);
+    border: 1px solid var(--border);
+    max-width: 720px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 48px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+  }
+
+  .modal-overlay.active .modal { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 18px;
+    width: 36px; height: 36px;
+    cursor: none;
+    transition: all 0.2s;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .modal-close:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  .modal h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: var(--teal);
+    letter-spacing: 2px;
+  }
+
+  .modal-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-content {
+    font-size: 12px;
+    line-height: 2.1;
+    color: #bbb;
+    white-space: pre-line;
+  }
+
+  .modal-content strong { color: var(--text); }
+  .modal-content .scene-tag {
+    color: var(--teal);
+    font-size: 10px;
+    letter-spacing: 2px;
+    display: block;
+    margin: 16px 0 8px;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .contact-left p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 16px; }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--teal);
+  }
+
+  .contact-row-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .contact-row-val {
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  /* TICKER */
+  .ticker {
+    overflow: hidden;
+    background: var(--teal);
+    padding: 12px 0;
+  }
+
+  .ticker-inner {
+    display: flex;
+    gap: 48px;
+    white-space: nowrap;
+    animation: ticker 20s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: #000;
+  }
+
+  .ticker-dot {
+    color: rgba(0,0,0,0.4);
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--muted);
+  }
+
+  .footer-note {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #333;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 60px 24px; }
+    .stats-bar { padding: 20px 24px; flex-wrap: wrap; gap: 20px; }
+    .stat { border-right: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">TR</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">WRITER</div>
+  <div class="hero-content">
+    <div class="hero-tag"><span class="dot"></span> Available from 20 May · Remote</div>
+    <h1>
+      TEJAS<br>
+      <span class="outline">RAHEJA</span><br>
+      <span class="accent">WRITES.</span>
+    </h1>
+    <p class="hero-sub">
+      16-year-old creative writer from New Delhi — specialising in fast-paced, character-driven scripts with <strong>Indian humour, relatable chaos,</strong> and <strong>cinematic timing.</strong> 
+      The kind of writing that makes you spit your chai on the screen. You've been warned.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">See My Work</a>
+      <a href="#contact" class="btn-ghost">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">16</div>
+    <div class="stat-label">Age</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Scripts Written</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">∞</div>
+    <div class="stat-label">Ideas in Head</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">0</div>
+    <div class="stat-label">Chill. Zero.</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">CREATIVE WRITER</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">INDIAN HUMOUR</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">SCHOOL LIFE SCRIPTS</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">CINEMATIC TIMING</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">HARDTOONZ STYLE</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">FRESHER BUT FIRE</span>
+    <span class="ticker-dot">✦</span>
+    <!-- repeat for seamless loop -->
+    <span class="ticker-item">CREATIVE WRITER</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">INDIAN HUMOUR</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">SCHOOL LIFE SCRIPTS</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">CINEMATIC TIMING</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">HARDTOONZ STYLE</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">FRESHER BUT FIRE</span>
+    <span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">
+    <span>About</span>
+    <span class="section-num">01</span>
+  </div>
+  <h2>THE <span style="color:var(--teal)">WRITER</span><br>BEHIND THE CHAOS</h2>
+
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        Main hoon <strong>Tejas Raheja</strong> — 16 saal ka, New Delhi se, aur mere dimaag mein <span class="highlight">24/7 ek script chal rahi rehti hai.</span> Seriously. Right now bhi.
+      </p>
+      <p>
+        I write the kind of stuff that makes you laugh, cringe, and then immediately forward it to your best friend. <strong>School life dramas, relatable Indian chaos, inner monologue breakdowns</strong> — that's my zone.
+      </p>
+      <p>
+        My writing style? Think fast cuts, sarcastic narrators, characters who make terrible decisions, and somehow everything ends with the reader going <span class="highlight">"bhai yeh toh main hi hun."</span>
+      </p>
+      <p>
+        Currently class 11 PCM — which means I understand the specific kind of <strong>academic trauma</strong> that makes for great content. Research + lived experience. Double threat.
+      </p>
+    </div>
+
+    <div>
+      <p style="font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:20px;">Skills & Tools</p>
+      <div class="skills-grid">
+        <div class="skill-chip">Script Writing</div>
+        <div class="skill-chip">Character Dialogue</div>
+        <div class="skill-chip">Hinglish Humour</div>
+        <div class="skill-chip">Scene Building</div>
+        <div class="skill-chip">AI Tools (Claude, GPT)</div>
+        <div class="skill-chip">Meme Captions</div>
+        <div class="skill-chip">Storytelling</div>
+        <div class="skill-chip">Sarcasm (Expert)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-tag">
+    <span>Work Samples</span>
+    <span class="section-num">02</span>
+  </div>
+  <h2>THE <span style="color:var(--teal)">SCRIPTS</span></h2>
+
+  <div class="works-grid">
+
+    <!-- Script 1 -->
+    <div class="work-card reveal">
+      <div class="work-header">
+        <div class="work-title">Woh Kala Din — Aur Woh Kaali<br>PT Period Ki Chai</div>
+        <span class="work-tag">School Life</span>
+      </div>
+      <div class="work-body" id="preview1">
+A Story of Survival, Shame, aur Thodi Si Izzat Ki Maut.
+
+Baat un dinon ki hai jab Rohit Sharma — nahin nahin, woh waala nahin, humara Rohit, jo teen saal se same bench pe baitha tha aur abhi tak table of 13 yaad nahi tha — ek dum confident feel kar raha tha. Kyun? Kyunki aaj Science ka period tha, aur Sir absent the.
+
+"Yaar, free period hai!" — yeh teen shabd sunke jo khushi hoti hai, woh kissi bhi exam mein first aane se zyada hoti hai. Sach baat.
+      </div>
+      <div class="work-footer">
+        <span class="work-meta">Format: Short Story</span>
+        <span class="work-meta">· Tone: Sarcastic / Humour</span>
+        <button class="expand-btn" onclick="openModal('modal1')">Read Full Script →</button>
+      </div>
+    </div>
+
+    <!-- Script 2 -->
+    <div class="work-card reveal">
+      <div class="work-header">
+        <div class="work-title">Badan Pe Sitaare —<br>The Extended Universe</div>
+        <span class="work-tag">Animation Script</span>
+      </div>
+      <div class="work-body" id="preview2">
+A Hardoonz-Style Animated Retelling of the Greatest School Tragedy Known to Man.
+
+[SCENE: Class 9B. Tuesday. 11:23 AM. The smell of chalk dust and broken dreams.]
+
+Narrator (leaning into mic): Yaar... sun.
+
+Har insaan ki zindagi mein ek aisa din aata hai — jis din uski izzat, reputation, aur future career — teeno ek saath khatam ho jaate hain.
+      </div>
+      <div class="work-footer">
+        <span class="work-meta">Format: Animation Script</span>
+        <span class="work-meta">· Tone: Hardoonz Style</span>
+        <button class="expand-btn" onclick="openModal('modal2')">Read Full Script →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">
+    <span>Contact</span>
+    <span class="section-num">03</span>
+  </div>
+  <h2>LET'S <span style="color:var(--teal)">TALK</span></h2>
+
+  <div class="contact-grid reveal">
+    <div class="contact-left">
+      <p>
+        Agar tumhe lagta hai ki <strong>yeh banda kaam ka hai</strong> — toh neeche contact details hain. DM bhi kar sakte ho, email bhi, WhatsApp bhi. 
+        Main usually fast reply karta hun — unless Science ka period ho.
+      </p>
+      <a href="mailto:tej.as.02555@gmail.com" class="btn-primary">Send Email →</a>
+    </div>
+
+    <div class="contact-info">
+      <div class="contact-row">
+        <span class="contact-row-label">Email</span>
+        <span class="contact-row-val">tej.as.02555@gmail.com</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-row-label">WhatsApp</span>
+        <span class="contact-row-val">+91 94677 79231</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-row-label">Location</span>
+        <span class="contact-row-val">New Delhi, India</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-row-label">Available</span>
+        <span class="contact-row-val">20 May onwards · Remote</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">TEJAS RAHEJA — CREATIVE WRITER</div>
+  <div class="footer-note">PORTFOLIO · 2025</div>
+</footer>
+
+<!-- MODAL 1 -->
+<div class="modal-overlay" id="modal1">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal1')">✕</button>
+    <h3>WAAR KAL DIN</h3>
+    <p class="modal-sub">School Life · Short Story · Sarcastic Humour</p>
+    <div class="modal-content">
+<strong>Woh Kala Din — Aur Woh Kaali PT Period Ki Chai</strong>
+<em>A Story of Survival, Shame, aur Thodi Si Izzat Ki Maut</em>
+
+Baat un dinon ki hai jab Rohit Sharma — nahin nahin, woh waala nahin, humara Rohit, jo teen saal se same bench pe baitha tha aur abhi tak table of 13 yaad nahi tha — ek dum confident feel kar raha tha. Kyun? Kyunki aaj <strong>Science ka period tha, aur Sir absent the.</strong>
+
+"Yaar, free period hai!" — yeh teen shabd sunke jo khushi hoti hai, woh kissi bhi exam mein first aane se zyada hoti hai. Sach baat.
+
+Rohit ne socha — aaj toh maza aayega. Class monitor Priya, jo hamesha "Sir, Sir!" karke teacher ki chamchi bani rehti thi, woh bhi aaj chutti pe thi. <strong>Sone pe suhaga.</strong> Rohit ne seedha class ke peeche jaake "DJ wali seat" pakad li aur zor zor se gaana gaana shuru kar diya — "Badan pe sitaare lapete hue—"
+
+Tabhi darwaza khula.
+
+Nahin, yaar. Darwaza nahin khula. Darwaza <strong>TOOT-A.</strong> Matlab aise khula jaise koi toofan aaya ho. Aur us toofan ka naam tha — <strong>P.T. Sir Brijpal Singh.</strong>
+
+Woh wala P.T. Sir, jinka whistle ki awaaz sunke bacche khud hi line mein lag jaate the. Jinka ek ghoor itna khatarnaak tha ki usse dekh ke geometry box bhi seedha ho jaata tha.
+
+<strong>"KAUN THA?"</strong> — unhone poocha. Awaaz itni gehra thi ki window ke bahar chiriya bhi ud gayi.
+
+Poori class mein <strong>pin-drop silence.</strong> Matlab ek dum woh wali chup, jab exam mein question paper dekh ke pata chale ki tune galat chapter pada tha.
+
+Rohit ki to jaise <strong>naak kat gayi</strong> — literally nahi, but metaphorically bilkul. Woh peeche baitha tha, par bade khatarnak andaaz mein. Sir ki nazar seedha usi pe padi, jaise Google Maps ne location track kar li ho.
+
+<strong>"TU — UTHA."</strong>
+
+Rohit uth gaya. Pair kaanp rahe the. Pair nahin, poora infrastructure kaanp raha tha.
+
+<strong>"Gaa."</strong>
+"...kya sir?"
+<strong>"Jo gaa raha tha — gaa. Poori class sunegi."</strong>
+
+Aur phir hua woh jo Rohit ki zindagi ka <strong>sabse bada roast</strong> tha. Usne — aankhein band karke, haath jodte hue — gaaya. "Badan pe sitaare..." — ek line. Bas ek line. Par woh ek line kaafi thi. Class mein itna hansa ki bench hilne lagi. Koi paani peene gaya toh naak se nikal gaya.
+
+P.T. Sir... muskuraye. Bas thoda. Ek corner se.
+
+"Kal se assembly mein gaayega. Roz."
+
+---
+
+Aaj, teen saal baad, college ki canteen mein jab yeh kissi ko sunata hai toh log pet pakad ke haste hain. Rohit khud bhi hasta hai — sabse zyada.
+
+Kyunki woh "Badan pe sitaare" wala banda aaj assembly ka <strong>star performer</strong> ban gaya tha.
+
+<strong>Jab izzat jaaye, toh history bane. Yahi toh school life hai.</strong>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2 -->
+<div class="modal-overlay" id="modal2">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal2')">✕</button>
+    <h3>BADAN PE SITAARE</h3>
+    <p class="modal-sub">Animation Script · Hardoonz Style · Extended Universe</p>
+    <div class="modal-content">
+<strong>BADAN PE SITAARE — The Extended Universe</strong>
+<em>A Hardoonz-Style Animated Retelling of the Greatest School Tragedy Known to Man</em>
+
+<span class="scene-tag">[SCENE: Class 9B. Tuesday. 11:23 AM. The smell of chalk dust and broken dreams.]</span>
+Narrator (leaning into mic):
+Yaar... sun.
+
+Har insaan ki zindagi mein ek aisa din aata hai — jis din uski <strong>izzat, reputation, aur future career</strong> — teeno ek saath khatam ho jaate hain.
+Rohit Sharma ke liye — woh din <strong>ek Tuesday</strong> tha.
+
+[Screen pe text flash hota hai: <em>"TUESDAY. THE WORST DAY EVER CREATED."</em>]
+
+Science Sir — <strong>absent.</strong>
+Rohit's inner brain, shown as a tiny Rohit wearing sunglasses: <em>"Yaar... God exists."</em>
+
+Free period. Class mein shor. Koi compass se bench pe naam likh raha hai. Koi tiffin khol ke poha kha raha hai <strong>9th period se pehle.</strong> Aur monitor Priya — woh bhi <strong>chutti pe.</strong> The universe had aligned perfectly.
+
+Rohit ne socha — "Aaj toh kuch karna chahiye."
+<strong>BIGGEST MISTAKE OF HIS LIFE.</strong>
+
+<span class="scene-tag">[SCENE: The door. It does not simply open. It ARRIVES.]</span>
+<strong>DHAMMM.</strong>
+
+P.T. Sir <strong>Brijpal Singh</strong> — 6 feet, 90 kg, whistle permanently around neck, last seen smiling in <strong>2009</strong> — walked in.
+
+Rohit's inner brain, no longer wearing sunglasses: <em>"Oh nahi."</em>
+
+Nazar Rohit pe ruki.
+
+Narrator, whispering: Bhai... run kar sakta tha. Window se kood sakta tha. <strong>Behoosh hone ka natak</strong> bhi kar sakta tha. Kuch bhi.
+
+<strong>Usne kuch nahi kiya.</strong>
+
+Rohit's legs: "Bye, we're shaking now."
+Rohit's brain: "Loading... loading... ERROR."
+Rohit's soul: [has already left the building]
+
+<span class="scene-tag">[SCENE: The Trial. Also known as: The Roast. Also known as: The End.]</span>
+
+<strong>"KAUN THA?"</strong>
+[The word "KAUN" reverberates across 3 floors. Biology lab ke frogs bhi hil gaye.]
+
+<strong>"Tu. Utha."</strong>
+<strong>"Jo gaa raha tha — gaa. Poori class sunegi."</strong>
+
+Iss moment mein — Rohit ke paas teen options the:
+✅ Option 1: Ro deta. Sympathy milti.
+✅ Option 2: Bhool jaata lyrics. Classic escape.
+✅ Option 3: Gaa deta. Full josh. No shame.
+
+Rohit ne <strong>Option 3</strong> choose kiya.
+
+[Everyone in the animation freezes. Narrator blinks slowly.]
+
+Woh. <strong>Gaya.</strong>
+"Badan pe sitaare lapete hue..."
+
+<strong>Ek line.</strong> Bas ek line. Par uss ek line ne jo tbaahi macha di — Hiroshima bhi soch ke reh jaata.
+
+Back bench se <strong>Sumit</strong> — jo teen saal se kuch bhi funny sunke nahi hansa tha — <strong>bench se gir gaya.</strong>
+
+Aur P.T. Sir Brijpal Singh — jinka ek corner muskaan, jisko duniya ne kabhi nahi dekha tha — <strong>woh bhi muskuraye.</strong>
+
+<strong>"Kal se assembly mein gaayega. Roz."</strong>
+
+[Record scratch. Freeze frame.]
+
+Narrator: Yep. That's Rohit. You might be wondering how he ended up here.
+
+<span class="scene-tag">[SCENE: 3 saal baad. College canteen. Rohit, surrounded by new friends.]</span>
+
+"...aur phir sir ne bola — ROZ GAAYEGA."
+Rohit? Woh bhi has raha hai. <strong>Sabse zyada.</strong>
+
+Narrator, leaning back:
+Bhai, life mein jab izzat jaaye — toh ghabrana mat.
+<strong>History banti hai.</strong>
+
+[End card. Music plays. You know which song.]
+🎵 "Badan pe sitaare..." 🎵
+
+<strong>— THE END — Aur teri izzat ka bhi. Bye. 👋</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Modals
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => {
+      if (e.target === m) closeModal(m.id);
+    });
+  });
+</script>
+</body>
+</html>
